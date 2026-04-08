@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EchoGuard | AI Voice Deepfake Detection System</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Simple Background -->
+    <div class="bg-gradient"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <div class="logo-text">Echo<span>Guard</span></div>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#features" class="nav-link">Features</a></li>
+                <li><a href="#how-it-works" class="nav-link">How It Works</a></li>
+                <li><a href="#feedback" class="nav-link">Feedback</a></li>
+            </ul>
+            <button class="nav-toggle" id="navToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section with Gradient Circle -->
+        <section id="home" class="hero">
+            <div class="hero-container">
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <span class="badge-dot"></span>
+                        <span>AI Security Solution</span>
+                    </div>
+                    <h1 class="hero-title">
+                        Detect AI-Generated<br>
+                        <span class="gradient-text">Voice Deepfakes</span>
+                    </h1>
+                    <p class="hero-subtitle">
+                        Advanced forensic analysis powered by machine learning to protect against<br>
+                        voice cloning attacks and synthetic audio threats in real-time.
+                    </p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary btn-large" id="getStartedBtn">
+                            <i class="fas fa-microphone-alt"></i>
+                            Start Analysis
+                        </button>
+                        <button class="btn btn-outline btn-large">
+                            <i class="fas fa-play"></i>
+                            Watch Demo
+                        </button>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat">
+                            <div class="stat-number">99.7%</div>
+                            <div class="stat-label">Accuracy Rate</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">&lt;1.2s</div>
+                            <div class="stat-label">Analysis Time</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">50+</div>
+                            <div class="stat-label">Audio Formats</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Gradient Circle Abstract Shape - Option 10 -->
+                <div class="gradient-circle-container">
+                    <div class="gradient-circle">
+                        <div class="circle-core"></div>
+                        <div class="circle-ring ring-1"></div>
+                        <div class="circle-ring ring-2"></div>
+                        <div class="circle-ring ring-3"></div>
+                        <div class="circle-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                    </div>
+                    <div class="circle-text">
+                        <span>Advanced Audio AI</span>
+                        <span>Real-time Protection</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Upload Modal -->
+        <div class="upload-modal" id="uploadModal">
+            <div class="modal-overlay"></div>
+            <div class="modal-container">
+                <div class="modal-header">
+                    <h2><i class="fas fa-cloud-upload-alt"></i> Upload Audio File</h2>
+                    <button class="modal-close" id="closeModal">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-icon">
+                            <i class="fas fa-music"></i>
+                        </div>
+                        <h3>Drag & drop your audio file here</h3>
+                        <p>or click to browse</p>
+                        <div class="file-types">
+                            <span class="type-badge">WAV</span>
+                            <span class="type-badge">MP3</span>
+                            <span class="type-badge">M4A</span>
+                            <span class="type-badge">FLAC</span>
+                            <span class="type-badge">OGG</span>
+                        </div>
+                        <div class="file-limit">Maximum file size: 25MB</div>
+                        <input type="file" id="fileInput" accept=".wav,.mp3,.m4a,.flac,.ogg" hidden>
+                        <button class="btn btn-primary" id="uploadBtn">
+                            <i class="fas fa-folder-open"></i>
+                            Choose File
+                        </button>
+                    </div>
+                    
+                    <div class="audio-preview" id="audioPreview" style="display: none;">
+                        <div class="preview-header">
+                            <div class="preview-icon">
+                                <i class="fas fa-file-audio"></i>
+                            </div>
+                            <div class="preview-info">
+                                <h4 id="previewFileName">audio_file.wav</h4>
+                                <p id="previewFileSize">0 MB</p>
+                            </div>
+                            <button class="preview-close" id="removeAudio">
+                                <i class="fas fa-trash-alt"></i>
+                            </button>
+                        </div>
+                        <audio controls id="audioElement" class="audio-control"></audio>
+                        <button class="btn btn-success btn-full" id="analyzeBtn">
+                            <i class="fas fa-chart-line"></i>
+                            Analyze Audio
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Dashboard -->
+        <div class="results-dashboard" id="resultsDashboard" style="display: none;">
+            <div class="dashboard-container">
+                <div class="dashboard-header">
+                    <h2><i class="fas fa-chart-pie"></i> Analysis Report</h2>
+                    <button class="dashboard-close" id="closeDashboard">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <div class="loading-state" id="loadingState" style="display: none;">
+                    <div class="loading-spinner">
+                        <i class="fas fa-microphone-alt"></i>
+                    </div>
+                    <p>Analyzing audio with AI models...</p>
+                </div>
+
+                <div class="results-content" id="resultsContent">
+                    <div class="verdict-section">
+                        <div class="verdict-circle" id="verdictCircle">
+                            <svg viewBox="0 0 100 100">
+                                <circle cx="50" cy="50" r="45" class="circle-bg"/>
+                                <circle cx="50" cy="50" r="45" class="circle-progress" id="verdictProgress"/>
+                            </svg>
+                            <div class="verdict-icon" id="verdictIcon">
+                                <i class="fas fa-microphone"></i>
+                            </div>
+                        </div>
+                        <div class="verdict-text">
+                            <h3 id="verdictTitle">Human Voice Detected</h3>
+                            <p id="verdictSubtitle">Authentic audio with natural variations</p>
+                        </div>
+                    </div>
+
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <div class="metric-header">
+                                <i class="fas fa-chart-line"></i>
+                                <span>Confidence Score</span>
+                            </div>
+                            <div class="metric-value" id="confidenceScore">0%</div>
+                            <div class="metric-bar">
+                                <div class="metric-fill" id="confidenceFill"></div>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-header">
+                                <i class="fas fa-flag-checkered"></i>
+                                <span>Risk Level</span>
+                            </div>
+                            <div class="metric-value" id="riskLevel">Low</div>
+                            <div class="risk-indicator" id="riskIndicator"></div>
+                        </div>
+                    </div>
+
+                    <div class="features-section-dash">
+                        <h3><i class="fas fa-chart-bar"></i> Audio Feature Analysis</h3>
+                        <div class="features-dashboard">
+                            <div class="feature-row">
+                                <div class="feature-name">
+                                    <i class="fas fa-waveform"></i>
+                                    Spectral Flatness
+                                </div>
+                                <div class="feature-value" id="flatnessValue">0.00000</div>
+                                <div class="feature-bar">
+                                    <div class="feature-fill" id="flatnessFill"></div>
+                                </div>
+                                <div class="feature-status" id="flatnessStatus"></div>
+                            </div>
+                            <div class="feature-row">
+                                <div class="feature-name">
+                                    <i class="fas fa-chart-scatter"></i>
+                                    MFCC Variance
+                                </div>
+                                <div class="feature-value" id="mfccValue">0</div>
+                                <div class="feature-bar">
+                                    <div class="feature-fill" id="mfccFill"></div>
+                                </div>
+                                <div class="feature-status" id="mfccStatus"></div>
+                            </div>
+                            <div class="feature-row">
+                                <div class="feature-name">
+                                    <i class="fas fa-bullseye"></i>
+                                    Spectral Centroid
+                                </div>
+                                <div class="feature-value" id="centroidValue">0 Hz</div>
+                                <div class="feature-bar">
+                                    <div class="feature-fill" id="centroidFill"></div>
+                                </div>
+                            </div>
+                            <div class="feature-row">
+                                <div class="feature-name">
+                                    <i class="fas fa-charging-station"></i>
+                                    Zero Crossing Rate
+                                </div>
+                                <div class="feature-value" id="zcrValue">0</div>
+                                <div class="feature-bar">
+                                    <div class="feature-fill" id="zcrFill"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="recommendation-box" id="recommendationBox">
+                        <i class="fas fa-shield-alt"></i>
+                        <div class="recommendation-content">
+                            <h4>Security Recommendation</h4>
+                            <p id="recommendationText">Audio passes initial forensic check. Continue with standard verification.</p>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-secondary btn-full" id="newAnalysisBtn">
+                        <i class="fas fa-plus-circle"></i>
+                        New Analysis
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <section id="features" class="features">
+            <div class="section-header">
+                <span class="section-badge">Why Choose EchoGuard</span>
+                <h2>Advanced Detection Capabilities</h2>
+                <p>State-of-the-art technology for comprehensive audio forensic analysis</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-microchip"></i>
+                    </div>
+                    <h3>Multi-Feature Fusion</h3>
+                    <p>Combines MFCCs, CQT, spectrograms, and temporal features for comprehensive detection</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <h3>Noise Robustness</h3>
+                    <p>Optimized for real-world scenarios with background noise and varying audio quality</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Real-Time Analysis</h3>
+                    <p>Lightweight architecture delivering results in under 2 seconds</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Forensic Accuracy</h3>
+                    <p>State-of-the-art detection for unseen synthetic voice attacks</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works -->
+        <section id="how-it-works" class="how-it-works">
+            <div class="section-header">
+                <span class="section-badge">Simple Process</span>
+                <h2>How EchoGuard Works</h2>
+                <p>Three simple steps to verify audio authenticity</p>
+            </div>
+            <div class="steps-container">
+                <div class="step">
+                    <div class="step-number">01</div>
+                    <div class="step-icon">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <h3>Upload Audio</h3>
+                    <p>Upload any audio file up to 25MB</p>
+                </div>
+                <div class="step-arrow">
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+                <div class="step">
+                    <div class="step-number">02</div>
+                    <div class="step-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>AI Analysis</h3>
+                    <p>Our ML models analyze spectral features</p>
+                </div>
+                <div class="step-arrow">
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+                <div class="step">
+                    <div class="step-number">03</div>
+                    <div class="step-icon">
+                        <i class="fas fa-chart-pie"></i>
+                    </div>
+                    <h3>Get Results</h3>
+                    <p>Receive detailed forensic report</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Feedback Section -->
+        <section id="feedback" class="feedback-section">
+            <div class="section-header">
+                <span class="section-badge">User Reviews</span>
+                <h2>What Our Users Say</h2>
+                <p>Real feedback from security professionals</p>
+            </div>
+            
+            <div class="feedback-container">
+                <div class="reviews-grid" id="reviewsGrid">
+                    <!-- Reviews will be dynamically added here -->
+                </div>
+                
+                <div class="feedback-form-container">
+                    <h3>Share Your Feedback</h3>
+                    <form id="feedbackForm" class="feedback-form">
+                        <div class="form-group">
+                            <input type="text" id="userName" placeholder="Your name (optional)">
+                        </div>
+                        <div class="form-group">
+                            <div class="rating-input">
+                                <span>Rating: </span>
+                                <div class="stars" id="starRating">
+                                    <i class="far fa-star" data-rating="1"></i>
+                                    <i class="far fa-star" data-rating="2"></i>
+                                    <i class="far fa-star" data-rating="3"></i>
+                                    <i class="far fa-star" data-rating="4"></i>
+                                    <i class="far fa-star" data-rating="5"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="userComment" rows="3" placeholder="Write your review..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">
+                            <i class="fas fa-paper-plane"></i>
+                            Submit Feedback
+                        </button>
+                    </form>
+                    <div id="feedbackSuccess" class="feedback-success" style="display: none;">
+                        <i class="fas fa-check-circle"></i>
+                        Thank you for your feedback!
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>EchoGuard</span>
+                    </div>
+                    <p>Protecting the world from AI-powered voice deception with cutting-edge forensic technology.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Product</h4>
+                    <ul>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#">API</a></li>
+                        <li><a href="#">Documentation</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> security@echoguard.com</li>
+                        <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; EchoGuard. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
