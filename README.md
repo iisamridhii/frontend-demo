@@ -1,4 +1,4 @@
-# Frontend Project- ECHOGUARD
+# EchoGuard - Frontend Project 
 
 A professional frontend interface for AI-powered voice deepfake detection system. I have made this as a Demo project showcasing modern frontend development skills, marking the beginning of my devlopement journey.
 
