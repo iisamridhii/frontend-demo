@@ -26,24 +26,5 @@ A professional frontend interface for AI-powered voice deepfake detection system
 - System status monitoring interface
 - Modal dialogs for file upload and results
 
-## Browser Support
 
-- Chrome 90+
-- Firefox 88+
-- Edge 90+
-- Safari 14+
-
-## Customization
-
-Modify the following files:
-
-- style.css - Colors, fonts, spacing, animations
-- app.js - Analysis logic, mock data, event handlers
-- index.html - Page structure and content
-
-## Important Note!
-
-- Frontend only demo - no backend required
-- Analysis results are simulated for demonstration
-- Connect to backend API for actual ML integration
 
