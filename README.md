@@ -16,7 +16,7 @@ A professional frontend interface for AI-powered voice deepfake detection system
 2. Open index.html in any modern browser
 3. No build steps or dependencies required
 
-## Features
+## Features..
 
 - Audio file upload with drag and drop support
 - Real-time analysis simulation
